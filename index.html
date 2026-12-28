@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app">
+  <header>
+    <div class="logo">Profit<span>Buddy</span></div>
+    <small>USA SELLER TOOLS</small>
+       </header>
+  <div class="beta-banner">
+  <strong>🚀 PUBLIC BETA</strong>
+  <h3>We're building something better.</h3>
+  <p>
+    ProfitBuddy USA is currently in public beta.
+    Explore our tools and help us improve.
+  </p>
+  <p>✓ Explore tools and calculators</p>
+  <p>⚠️ Please don't create an account or enter personal information during beta.</p>
+  <p>
+<p><strong>Have feedback or suggestions?</strong></p>
+<p>📧 Email: romellrodriguez@icloud.com</p>    
+  </p>
+</div>
+
+ 
+
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('calculator')">Calculator</button>
+    <button onclick="showSection('warehouse')">Warehouse</button>
+    <button onclick="showSection('tips')">Seller Tips</button>
+    <button onclick="showSection('planner')">Planner</button>
+    <button onclick="showSection('history')">History</button>
+     <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('premium')">Upgrade to Premium</button>
+    <button onclick="showSection('aiassistant')">AI Selling Assistant</button>
+  </nav>
+  <main>
+    <section id="home" class="page">
+      <div class="hero">
+        <p class="eyebrow">SMART TOOLS FOR ONLINE SELLERS</p>
+        <h1>Sell smarter.<br><span>Earn better.</span></h1>
+        <p>Calculate profits, plan inventory and make smarter selling decisions.</p>
+      <button class="primary" onclick="showSection('calculator')">
+  Start Calculating →
+</button>
+  <button onclick="signInWithGoogle()">
+  Continue with Google
+</button>
+ <p id="userStatus">Not signed in</p>
+
+<button onclick="signOutUser()" id="signOutButton" class="hidden">
+  Sign Out
+</button>       
+        
+    
+      </div>
+      <div class="panel" id="loginPanel">
+<h2>Access Your Account</h2>
+<p>Choose how you want to sign in.</p>
+ <h3>Sign in with Phone</h3>
+
+<input
+  type="tel"
+  id="phoneNumber"
+  placeholder="+1 401 555 0123"
+>
+
+<div id="recaptcha-container"></div>
+
+<button onclick="sendPhoneCode()">
+  Send Verification Code
+</button>
+
+<input
+  type="text"
+  id="verificationCode"
+  placeholder="Enter 6-digit code"
+>
+
+<button onclick="verifyPhoneCode()">
+  Verify Code
+</button>
+
+<p id="phoneStatus"></p>
+
+<hr>
+
+<h3>Sign in with Email</h3>
+
+<input
+  type="email"
+  id="emailInput"
+  placeholder="Enter your email"
+>
+
+<input
+  type="password"
+  id="passwordInput"
+  placeholder="Enter your password"
+>
+
+<button onclick="signInWithEmail()">
+  Sign In
+</button>
+
+<button onclick="resetPassword()">
+  Forgot Password?
+</button>
+
+<button onclick="signUpWithEmail()">
+  Create Account
+</button>
+
+<p id="emailStatus"></p>
+  </div>      
+
+      <div class="features">
+        <div class="feature">
+          <h3>💰 Profit Calculator</h3>
+          <p>Calculate your estimated profit per sale.</p>
+        </div>
+        <div class="feature">
+          <h3>📦 Inventory Planner</h3>
+          <p>Estimate your investment and revenue.</p>
+        </div>
+        <div class="feature">
+          <h3>📊 History</h3>
+          <p>Review your previous calculations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="page hidden">
+      <h1>Profit <span>Calculator</span></h1>
+      <p class="subtitle">Calculate your estimated profit per sale.</p>
+
+      <div class="panel">
+        <label>Product cost ($)</label>
+        <input id="cost" type="number" min="0" step="0.01" placeholder="5.00">
+
+        <label>Shipping cost ($)</label>
+        <input id="shipping" type="number" min="0" step="0.01" placeholder="2.00">
+
+        <label>Selling price ($)</label>
+        <input id="price" type="number" min="0.01" step="0.01" placeholder="15.00">
+
+        <label>Other expenses ($)</label>
+        <input id="expenses" type="number" min="0" step="0.01" placeholder="1.00">
+
+        <button class="primary full" onclick="calculateProfit()">Calculate Profit</button>
+
+        <div class="result">
+          <p>ESTIMATED PROFIT</p>
+          <h2 id="profit">$0.00</h2>
+          <span id="margin">Profit margin: 0%</span>
+        </div>
+      </div>
+    </section>
+    <section id="warehouse" class="page hidden">
+
+  <h1>My <span>Warehouse</span></h1>
+  <p class="subtitle">Manage your products and inventory.</p>
+
+  <div class="panel">
+    <h2>Add New Product</h2>
+
+    <label>Product Name</label>
+    <input id="warehouseName" type="text" placeholder="Example: Phone Case">
+
+    <label>Product SKU</label>
+    <input id="warehouseSKU" type="text" placeholder="Example: PB001">
+
+    <label>Quantity</label>
+    <input id="warehouseQuantity" type="number" min="0" placeholder="100">
+
+    <label>Cost Per Unit ($)</label>
+    <input id="warehouseCost" type="number" min="0" step="0.01" placeholder="5.00">
+
+    <button class="primary full" onclick="addWarehouseProduct()">
+      Add Product
+    </button>
+  </div>
+
+  <div class="panel">
+    <h2>My Products</h2>
+    <div id="warehouseList">
+      <p>No products added yet.</p>
+    </div>
+  </div>
+
+</section>
+
+    <section id="planner" class="page hidden">
+      <h1>Inventory <span>Planner</span></h1>
+      <p class="subtitle">Plan your next product purchase.</p>
+
+      <div class="panel">
+        <label>Number of units</label>
+        <input id="units" type="number" min="1" step="1" placeholder="100">
+
+        <label>Purchase cost per unit ($)</label>
+        <input id="unitCost" type="number" min="0" step="0.01" placeholder="2.00">
+
+        <label>Selling price per unit ($)</label>
+        <input id="unitPrice" type="number" min="0.01" step="0.01" placeholder="8.00">
+
+        <label>Additional total expenses ($)</label>
+        <input id="totalExpenses" type="number" min="0" step="0.01" placeholder="20.00">
+
+        <button class="primary full" onclick="calculateInventory()">Calculate Inventory</button>
+
+        <div class="result">
+          <p>TOTAL INVESTMENT</p>
+          <h2 id="investment">$0.00</h2>
+        </div>
+
+        <div class="result">
+          <p>POTENTIAL REVENUE</p>
+          <h2 id="revenue">$0.00</h2>
+        </div>
+
+        <div class="result">
+          <p>ESTIMATED PROFIT</p>
+          <h2 id="inventoryProfit">$0.00</h2>
+          <span id="inventoryMargin">Profit margin: 0%</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips" class="page hidden">
+      <h1>Seller <span>Tips</span></h1>
+      <p class="subtitle">Become a smarter online seller.</p>
+
+      <div class="feature">
+        <h3>1. Know your costs</h3>
+        <p>Include product costs, shipping, packaging and marketplace fees.</p>
+      </div>
+
+      <div class="feature">
+        <h3>2. Research demand</h3>
+        <p>Study customer demand before buying inventory.</p>
+      </div>
+
+      <div class="feature">
+        <h3>3. Use quality photos</h3>
+        <p>Clear photos help customers understand your products.</p>
+      </div>
+
+      <div class="feature">
+        <h3>4. Track your inventory</h3>
+        <p>Know how many products you have available.</p>
+      </div>
+
+      <div class="feature">
+        <h3>5. Understand marketplace fees</h3>
+        <p>Remember that platform fees reduce your actual profit.</p>
+      </div>
+    </section>
+
+    <section id="history" class="page hidden">
+      <h1>Calculation <span>History</span></h1>
+      <p class="subtitle">Review your recent calculations.</p>
+
+      <div class="panel">
+        <div id="historyList">
+          <p>No calculations yet.</p>
+        </div>
+        <button class="danger full" onclick="clearHistory()">Clear History</button>
+      </div>
+    </section>
+  </main>
+  <section id="dashboard" class="page">
+  <div class="panel">
+    <h1>Seller Dashboard</h1>
+    <p>Your business at a glance.</p>
+
+    <div class="result">
+      <h3>Total Calculations</h3>
+      <h2 id="dashCount">0</h2>
+    </div>
+
+    <div class="result">
+      <h3>Total Recorded Profit</h3>
+      <h2 id="dashProfit">$0.00</h2>
+    </div>
+
+    <div class="result">
+      <h3>Best Recorded Profit</h3>
+      <h2 id="dashBest">$0.00</h2>
+    </div>
+  </div>
+</section>
+  <section id="premium" class="page">
+  <div class="panel">
+    <h1>ProfitBuddy Premium</h1>
+    <p>Unlock more power for your business.</p>
+
+    <h2>$2.99 / month</h2>
+
+    <div class="result">
+      <h3>Premium Features</h3>
+      <p>✓ Unlimited calculation history</p>
+      <p>✓ Advanced Dashboard</p>
+      <p>✓ Advanced Inventory Planner</p>
+      <p>✓ Product profitability analysis</p>
+      <p>✓ Business reports</p>
+    </div>
+
+    <button onclick="alert('Premium subscriptions coming soon!')">
+      Get Premium
+    </button>
+  </div>
+</section>
+
+<section id="aiassistant" class="page">
+  <div id="premiumLock" class="panel hidden">
+  <h1>🔒 Premium Feature</h1>
+  <p>AI Selling Assistant is available for Premium members.</p>
+  <h2>$2.99 / month</h2>
+  <button onclick="showSection('premium')">
+    Upgrade to Premium
+  </button>
+</div>
+  <div class="panel" id="aiAssistantContent">
+    <h1>AI Selling Assistant</h1>
+    <p>Your smart business advisor.</p>
+
+    <div class="result">
+      <h3>What do you want help with?</h3>
+      <p>Get product ideas, pricing advice and profit tips.</p>
+    </div>
+
+    <label>Describe your product or question</label>
+    <textarea id="aiQuestion"
+      placeholder="Example: I buy a car vacuum for $8. What price should I sell it for?"
+      rows="5"></textarea>
+    
+<label>Shipping Cost ($)</label>
+<input id="aiShipping" type="number" value="2.50" step="0.01" min="0">
+
+<label>Marketplace Fee (%)</label>
+<input id="aiFee" type="number" value="10" step="0.1" min="0" max="100">
+
+
+    <button onclick="getAIAdvice()">Get AI Advice</button>
+
+    <div class="result">
+      <h3>AI Assistant Response</h3>
+      <p id="aiResponse">Your advice will appear here.</p>
+    </div>
+  </div>
+</section>
+
+  <footer>
+    <div class="logo">Profit<span>Buddy</span></div>
+    <p>Simple tools. Smarter selling.</p>
+    <small>© 2026 ProfitBuddy USA</small>
+  </footer>
+</div>
+<section id="dashboard" class="page">
+  <div id="dashboardLock" class="panel hidden">
+  <h1>🔒 Premium Feature</h1>
+  <p>Advanced Dashboard is available for Premium members.</p>
+  <h2>$2.99 / month</h2>
+  <button onclick="showSection('premium')">
+    Upgrade to Premium
+  </button>
+</div>
+  <div class="panel">
+    <div class="panel" id="dashboardContent">
+    <p>Your business at a glance.</p>
+
+    <div class="result">
+      <h3>Total Calculations</h3>
+      <h2 id="dashCount">0</h2>
+    </div>
+
+    <div class="result">
+      <h3>Total Recorded Profit</h3>
+      <h2 id="dashProfit">$0.00</h2>
+    </div>
+
+    <div class="result">
+      <h3>Best Recorded Profit</h3>
+      <h2 id="dashBest">$0.00</h2>
+    </div>
+  </div>
+</section>
+ 
+
+<p id="userStatus">Not signed in</p>
+
+<button onclick="signOutUser()" id="signOutButton" class="hidden">
+  Sign Out
+</button> 
+  <hr>
+    <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js'></script>
+<script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'></script><script  src="./script.js"></script>
+
+  </body>
+  
+</html>
