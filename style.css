@@ -202,7 +202,7 @@ footer {
   color: #8292aa;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 500px) {  
   .app {
     padding: 14px;
   }
@@ -416,4 +416,30 @@ nav {
 .beta-banner a {
   color: #60a5fa;
   font-weight: bold;
+}
+@media screen and (max-width: 768px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }
